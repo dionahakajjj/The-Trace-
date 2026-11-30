@@ -18,9 +18,9 @@ Trace is a web platform for managing missing-person cases, volunteers and search
 
 The group has 2 members, so the system has 2 modules. Each member is responsible for one module, implemented across all layers.
 
-| Member | Module | Packages / classes |
-|---|---|---|
-| Diona Hakaj | **Cases and Operations** (missing-person reports, case status, search areas on the map, operation log) | `Presentation/Cases`, `Business/Cases`, `Data/Cases` (e.g. `Case`, `MissingPerson`, `SearchArea`) |
+| Member       | Module                                                                                                     | Packages / classes                                                                                                          |
+| ------------ | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Diona Hakaj  | **Cases and Operations** (missing-person reports, case status, search areas on the map, operation log)     | `Presentation/Cases`, `Business/Cases`, `Data/Cases` (e.g. `Case`, `MissingPerson`, `SearchArea`)                           |
 | Eliza Halili | **Volunteers and Mobilization** (profiles, skills, certifications, availability, invitations, assignments) | `Presentation/Volunteers`, `Business/Volunteers`, `Data/Volunteers` (e.g. `Volunteer`, `Skill`, `Invitation`, `Assignment`) |
 
 Shared group work: conceptual model, architecture skeleton, authentication and configuration.
@@ -29,15 +29,15 @@ Shared group work: conceptual model, architecture skeleton, authentication and c
 
 ## Tech stack
 
-| Part | Technology |
-|---|---|
-| Front-end | React.js (JavaScript), HTML, CSS |
-| Map | Leaflet (react-leaflet) with OpenStreetMap |
-| Back-end | C# with ASP.NET Core Web API (.NET) |
-| Database | MySQL |
-| Data access | Entity Framework Core (`Pomelo.EntityFrameworkCore.MySql`) |
-| Authentication | JWT with role-based access control |
-| Tools | Visual Studio, VS Code, Git, GitHub |
+| Part           | Technology                                                 |
+| -------------- | ---------------------------------------------------------- |
+| Front-end      | React.js (JavaScript), HTML, CSS                           |
+| Map            | Leaflet (react-leaflet) with OpenStreetMap                 |
+| Back-end       | C# with ASP.NET Core Web API (.NET)                        |
+| Database       | MySQL                                                      |
+| Data access    | Entity Framework Core (`Pomelo.EntityFrameworkCore.MySql`) |
+| Authentication | JWT with role-based access control                         |
+| Tools          | Visual Studio, VS Code, Git, GitHub                        |
 
 ## Architecture
 
@@ -47,11 +47,11 @@ Architectural style: **Layered**. Each layer calls only the layer directly below
 Presentation  ->  Business  ->  Data
 ```
 
-| Layer | Responsibility | Technology |
-|---|---|---|
-| Presentation | User interface and API endpoints that receive requests | React (UI), ASP.NET Core Controllers |
-| Business | Rules, workflows and validation (case lifecycle, volunteer matching) | C# services |
-| Data | Database access and persistence | Repositories, Entity Framework Core, MySQL |
+| Layer        | Responsibility                                                       | Technology                                 |
+| ------------ | -------------------------------------------------------------------- | ------------------------------------------ |
+| Presentation | User interface and API endpoints that receive requests               | React (UI), ASP.NET Core Controllers       |
+| Business     | Rules, workflows and validation (case lifecycle, volunteer matching) | C# services                                |
+| Data         | Database access and persistence                                      | Repositories, Entity Framework Core, MySQL |
 
 Each module is written by its owner in all three layers.
 
@@ -85,12 +85,14 @@ Each module is written by its owner in all three layers.
 ## Main features
 
 **Public website**
+
 - Emergency instructions: what to do when someone is missing
 - Missing-person report form
 - Volunteer application
 - Contact the association
 
 **Private dashboard**
+
 - Case management: report, verification, status, assigned team, operation log
 - Interactive map with incidents and search areas
 - Volunteer profiles with skills (mountaineering, diving, skiing, motorcycle, drones, medical aid), certifications and availability
@@ -99,12 +101,12 @@ Each module is written by its owner in all three layers.
 
 ## User roles
 
-| Role | Access |
-|---|---|
-| Visitor / citizen | Read instructions, report a missing person, apply as volunteer |
-| Volunteer | Manage own profile, receive and answer invitations, see assigned missions |
-| Coordinator | Verify reports, manage cases, draw search areas, invite and assign volunteers |
-| Administrator | Manage users, roles and settings |
+| Role              | Access                                                                        |
+| ----------------- | ----------------------------------------------------------------------------- |
+| Visitor / citizen | Read instructions, report a missing person, apply as volunteer                |
+| Volunteer         | Manage own profile, receive and answer invitations, see assigned missions     |
+| Coordinator       | Verify reports, manage cases, draw search areas, invite and assign volunteers |
+| Administrator     | Manage users, roles and settings                                              |
 
 ## Security and privacy
 
