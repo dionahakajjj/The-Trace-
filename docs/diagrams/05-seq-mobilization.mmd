@@ -1,0 +1,39 @@
+sequenceDiagram
+    autonumber
+    actor K as Koordinatori
+    participant CC as CasesController (A)
+    participant F as CaseOperationsFacade (A)
+    participant L as CaseLifecycleService (A)
+    participant P as CaseEventPublisher (A)
+    participant O as MobilizationCaseObserver (B)
+    participant M as MobilizationService (B)
+    participant E as MatchingEngine (B)
+    participant Q as ICaseQueryService (A)
+    actor V as Vullnetari
+    participant IC as InvitationsController (B)
+
+    K->>CC: POST /api/cases/{id}/activate
+    CC->>F: ActivateAsync(id, actor)
+    F->>L: ActivateAsync(id, actor)
+    L->>L: kontrollo CaseStateMachine (Verified → Active)
+    L->>P: PublishAsync(CaseActivated)
+    P->>O: OnCaseEventAsync(CaseActivated)
+    O->>M: CreateInvitationsForCaseAsync(caseId)
+    M->>Q: GetCaseInfoAsync(caseId)
+    Q-->>M: CaseInfoDto (vendndodhje e përafërt, aftësitë)
+    M->>E: RankAsync(caseInfo)
+    E-->>M: kandidatët e renditur (Strategy)
+    M->>M: krijo Invitation (Pending) për secilin
+    M-->>O: ftesat e krijuara
+    CC-->>K: 200 OK (rasti Active)
+
+    V->>IC: GET /api/invitations/mine
+    IC-->>V: ftesat (vetëm minimumi: aftësitë, zona e përafërt)
+    V->>IC: POST /api/invitations/{id}/respond (accept)
+    IC->>M: RespondAsync(id, volunteerId, accept)
+    M->>M: InvitationStateMachine (Pending → Accepted)
+    M->>M: krijo Assignment
+    IC-->>V: 200 OK (detajet e plota hapen tani)
+    V->>IC: GET /api/missions/{caseId}
+    IC->>Q: GetMissionDetailsAsync(caseId, actor)
+    Q-->>IC: CaseMissionDto (të gjitha detajet)
