@@ -1,4 +1,4 @@
-mport { MapContainer, TileLayer, Circle, CircleMarker, Popup, useMapEvents } from 'react-leaflet';
+import { MapContainer, TileLayer, Circle, CircleMarker, Popup, useMapEvents } from 'react-leaflet';
 
 const KOSOVO_CENTER = [42.6, 20.9];
 
@@ -41,5 +41,4 @@ export default function MapView({ center, zoom = 9, markers = [], areas = [], on
       ))}
     </MapContainer>
   );
-}
 }
