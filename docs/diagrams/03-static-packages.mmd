@@ -1,0 +1,50 @@
+flowchart TB
+    subgraph FE["frontend (React)"]
+        direction LR
+        FEA["modules/cases"]
+        FES["shared<br/>Header · Footer · auth"]
+        FEB["modules/volunteers"]
+    end
+
+    subgraph P["TheTrace.Presentation"]
+        direction LR
+        PCA["Controllers.Cases"]
+        PCS["Controllers.Shared"]
+        PCB["Controllers.Volunteers"]
+    end
+
+    subgraph B["TheTrace.Business"]
+        direction LR
+        BCA["Cases<br/>(Facade, Services,<br/>StateMachine, Events)"]
+        BCS["Shared<br/>(Auth, Audit, Email,<br/>Totp, Jwt)"]
+        BCB["Volunteers<br/>(Services, Matching,<br/>StateMachine, Observer)"]
+    end
+
+    subgraph D["TheTrace.Data"]
+        direction LR
+        DCA["Cases"]
+        DCS["Shared"]
+        DCB["Volunteers"]
+    end
+
+    MYSQL[("MySQL")]
+
+    FE -->|"HTTP/JSON + JWT"| P
+    PCA --> BCA
+    PCS --> BCS
+    PCB --> BCB
+    BCA --> DCA
+    BCS --> DCS
+    BCB --> DCB
+    D --> MYSQL
+
+    BCB -. "«uses» ICaseQueryService<br/>«observes» ICaseEventObserver" .-> BCA
+    BCA --> BCS
+    BCB --> BCS
+
+    classDef modA fill:#E7ECF3,stroke:#0B2545,color:#0B2545,stroke-width:2px;
+    classDef modB fill:#FFF0E6,stroke:#E8590C,color:#7A2E06,stroke-width:2px;
+    classDef shared fill:#F4F6F9,stroke:#44546A,color:#1B2430,stroke-dasharray:4 3;
+    class FEA,PCA,BCA,DCA modA;
+    class FEB,PCB,BCB,DCB modB;
+    class FES,PCS,BCS,DCS shared;
