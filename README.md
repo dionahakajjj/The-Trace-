@@ -153,3 +153,4 @@ Documents are kept in the `docs/` folder.
 - Each member commits regularly with their own account throughout the project.
 - Each member commits to their own module.
 - Secrets (`.env`, `appsettings.Development.json`) are never committed.
+  Testimi i konfigurimit te Git nga Eliza.
