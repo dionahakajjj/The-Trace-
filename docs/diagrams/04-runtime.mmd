@@ -1,0 +1,29 @@
+flowchart LR
+    citizen(["Qytetari<br/>(pa llogari)"])
+    volunteer(["Vullnetari"])
+    coordinator(["Koordinatori"])
+    admin(["Administratori"])
+
+    spa["React SPA<br/>(shfletuesi)<br/>Leaflet + OpenStreetMap"]
+    api["ASP.NET Core Web API<br/>JWT · rate limiting · politikat e rolit"]
+    worker["InvitationExpiryWorker<br/>(shërbim në sfond)"]
+    db[("MySQL<br/>TheTrace DB")]
+    outbox["Dev outbox<br/>(email i simuluar)"]
+    osm["OpenStreetMap<br/>(pllakat e hartës)"]
+
+    citizen --> spa
+    volunteer --> spa
+    coordinator --> spa
+    admin --> spa
+    spa -->|"HTTPS · JSON · Bearer token"| api
+    spa -->|"pllakat e hartës"| osm
+    api <-->|"EF Core"| db
+    worker --> api
+    api -->|"IEmailSender"| outbox
+
+    classDef actor fill:#FFF0E6,stroke:#E8590C,color:#7A2E06;
+    classDef comp fill:#E7ECF3,stroke:#0B2545,color:#0B2545,stroke-width:2px;
+    classDef store fill:#F4F6F9,stroke:#44546A,color:#1B2430;
+    class citizen,volunteer,coordinator,admin actor;
+    class spa,api,worker comp;
+    class db,outbox,osm store;
