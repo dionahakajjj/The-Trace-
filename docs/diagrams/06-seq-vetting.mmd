@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    actor Q as Qytetari
+    participant PV as PublicApplicationsController (B)
+    participant AS as VolunteerApplicationService (B)
+    actor K as Koordinatori
+    participant AU as AuthService (shared)
+    participant EM as IEmailSender (shared)
+    actor V as Vullnetari
+
+    Q->>PV: POST /api/public/volunteer-applications
+    PV->>AS: SubmitAsync(request)
+    AS->>AS: Volunteer (Submitted, llogaria Pending, pa fjalëkalim)
+    AS-->>Q: 202 Accepted (kodi i aplikimit)
+
+    K->>AS: StartReviewAsync(id) — Submitted → UnderReview
+    Note over K: telefonatë, kontroll identiteti dhe certifikatash
+    K->>AS: ApproveAsync(id, shënim)
+    AS->>AU: IssueActivationAsync(userId)
+    AU->>AU: token njëpërdorimsh (ruhet vetëm hash-i, skadon pas 48 orësh)
+    AU->>EM: SendAsync(linku i aktivizimit)
+    EM-->>V: email me linkun (në zhvillim: dev outbox)
+
+    V->>AU: POST /api/auth/activate (token, fjalëkalimi, pranon kodin e sjelljes)
+    AU->>AU: llogaria Pending → Active
+    AU-->>V: 200 OK
+    V->>AU: POST /api/auth/login
+    AU-->>V: JWT (jetëgjatësi e shkurtër)
