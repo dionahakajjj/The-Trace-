@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> Submitted : aplikim publik
+    Submitted --> UnderReview : koordinatori nis shqyrtimin
+    Submitted --> Rejected : refuzim i drejtpërdrejtë
+    UnderReview --> Approved : miratim (dërgohet linku i aktivizimit)
+    UnderReview --> Rejected : refuzim
+    Approved --> [*]
+    Rejected --> [*]

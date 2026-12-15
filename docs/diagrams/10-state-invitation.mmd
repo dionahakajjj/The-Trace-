@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> Pending : ftesa krijohet
+    Pending --> Accepted : vullnetari pranon (krijohet Assignment)
+    Pending --> Declined : vullnetari refuzon
+    Pending --> Expired : skadon afati
+    Pending --> Cancelled : koordinatori ose sistemi anulon
+    Accepted --> Cancelled : rasti mbyllet ose llogaria pezullohet
+    Declined --> [*]
+    Expired --> [*]
+    Cancelled --> [*]

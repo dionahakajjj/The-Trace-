@@ -1,0 +1,104 @@
+classDiagram
+    direction TB
+
+    class IVolunteerApplicationService {
+        <<interface>>
+        +SubmitAsync(request) ApplicationReceiptDto
+        +ListAsync(status, actor) ApplicationDto[]
+        +StartReviewAsync(id, actor)
+        +ApproveAsync(id, note, actor)
+        +RejectAsync(id, note, actor)
+    }
+    class VolunteerApplicationService
+    class IVolunteerProfileService {
+        <<interface>>
+        +GetProfileAsync(userId) VolunteerProfileDto
+        +UpdateProfileAsync(userId, request)
+        +SetSkillsAsync(userId, skillIds)
+        +AddCertificationAsync(userId, request)
+        +RemoveCertificationAsync(userId, certId)
+        +SetAvailabilityAsync(userId, availability)
+        +ListAsync(actor) VolunteerSummaryDto[]
+        +SetAccountStatusAsync(volunteerId, status, actor)
+    }
+    class VolunteerProfileService
+    class IMobilizationService {
+        <<interface>>
+        +CreateInvitationsForCaseAsync(caseId)
+        +InviteManuallyAsync(caseId, volunteerId, actor)
+        +RespondAsync(invitationId, volunteerId, accept)
+        +CancelAsync(invitationId, actor)
+        +ListForVolunteerAsync(volunteerId)
+        +ListForCaseAsync(caseId, actor)
+        +ExpireOverdueAsync()
+    }
+    class MobilizationService
+    class IMissionService {
+        <<interface>>
+        +GetMissionAsync(volunteerId, caseId)
+        +UpdateLocationAsync(volunteerId, caseId, lat, lng)
+        +ListTeamAsync(caseId, actor)
+        +EndAssignmentsForCaseAsync(caseId)
+    }
+    class MissionService
+    class IMatchingStrategy {
+        <<interface>>
+        +Name string
+        +Evaluate(caseInfo, candidate) MatchScore
+    }
+    class SkillMatchStrategy
+    class ProximityStrategy
+    class AvailabilityStrategy
+    class CompositeMatchingStrategy {
+        <<Composite>>
+    }
+    class MatchingEngine {
+        +RankAsync(caseInfo) RankedCandidate[]
+    }
+    class Haversine {
+        <<static>>
+        +DistanceKm(lat1, lng1, lat2, lng2) double
+    }
+    class ApplicationStateMachine {
+        <<static>>
+    }
+    class InvitationStateMachine {
+        <<static>>
+    }
+    class MobilizationCaseObserver {
+        <<Observer>>
+        +OnCaseEventAsync(caseEvent)
+    }
+    class ICaseQueryService {
+        <<interface · Moduli A>>
+    }
+    class ICaseEventObserver {
+        <<interface · Moduli A>>
+    }
+    class Volunteer
+    class Certification
+    class Invitation
+    class Assignment
+
+    IVolunteerApplicationService <|.. VolunteerApplicationService
+    IVolunteerProfileService <|.. VolunteerProfileService
+    IMobilizationService <|.. MobilizationService
+    IMissionService <|.. MissionService
+    IMatchingStrategy <|.. SkillMatchStrategy
+    IMatchingStrategy <|.. ProximityStrategy
+    IMatchingStrategy <|.. AvailabilityStrategy
+    IMatchingStrategy <|.. CompositeMatchingStrategy
+    CompositeMatchingStrategy o-- IMatchingStrategy
+    ProximityStrategy ..> Haversine
+    MatchingEngine --> IMatchingStrategy
+    MobilizationService --> MatchingEngine
+    MobilizationService ..> InvitationStateMachine
+    VolunteerApplicationService ..> ApplicationStateMachine
+    MobilizationService --> ICaseQueryService
+    MissionService --> ICaseQueryService
+    ICaseEventObserver <|.. MobilizationCaseObserver
+    MobilizationCaseObserver --> IMobilizationService
+    MobilizationCaseObserver --> IMissionService
+    Volunteer *-- Certification
+    Invitation --> Volunteer
+    Invitation o-- Assignment

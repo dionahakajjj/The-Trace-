@@ -1,0 +1,26 @@
+flowchart LR
+    U["<b>Dobia e sistemit<br/>The Trace</b>"]
+
+    U --> S["Siguria dhe privatësia"]
+    U --> M["Modifikueshmëria"]
+    U --> P["Performanca"]
+
+    S --> S1["A1 · Raporti i paverifikuar<br/>nuk shihet kurrë publikisht<br/>(H, M) — Diona"]
+    S --> S2["A2 · Çdo lexim i të dhënave<br/>të rastit regjistrohet në audit<br/>(H, L) — Diona"]
+    S --> S3["B1 · Vendndodhja e vullnetarit<br/>shihet vetëm gjatë misionit të pranuar<br/>(H, M) — Eliza"]
+    S --> S4["B2 · Pa llogari pa miratim:<br/>aktivizimi vetëm pas shqyrtimit<br/>(H, M) — Eliza"]
+
+    M --> M1["A3 · Shtimi i statusit të ri të rastit<br/>nuk prek modulet tjera<br/>(M, L) — Diona"]
+    M --> M2["B3 · Strategji e re e përputhjes<br/>pa ndryshuar ekzistueset<br/>(M, L) — Eliza"]
+
+    P --> P1["B4 · Ftesat krijohen brenda<br/>5 sekondave nga aktivizimi<br/>(H, M) — Eliza"]
+    P --> P2["A4 · Lista e rasteve hapet<br/>brenda 2 sekondave<br/>(M, L) — Diona"]
+
+    classDef root fill:#0B2545,stroke:#0B2545,color:#FFFFFF;
+    classDef attr fill:#E7ECF3,stroke:#0B2545,color:#0B2545,stroke-width:2px;
+    classDef a fill:#E7ECF3,stroke:#0B2545,color:#0B2545;
+    classDef b fill:#FFF0E6,stroke:#E8590C,color:#7A2E06;
+    class U root;
+    class S,M,P attr;
+    class S1,S2,M1,P2 a;
+    class S3,S4,M2,P1 b;
