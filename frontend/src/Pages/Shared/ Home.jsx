@@ -1,7 +1,7 @@
 
 import { Link } from 'react-router-dom';
 import { useAuth, isStaff } from '../../auth.jsx';
-import HeroCarousel from '../../components/HeroCarousel.jsx';
+import HeroCarousel from '../../../Components/HeroCarousel.jsx';
 import { PHOTOS, SLIDES } from '../../photos.js';
 import { S } from '../../strings.js';
 
